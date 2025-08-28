@@ -1,0 +1,73 @@
+@baseUrl = http://localhost:9090
+# @accountId = 2a513d78-ea20-4e60-b835-c50ee77fe739
+@accountId = c7b2723f-8cc7-4002-9e59-9e1555d2a8a3
+@accountToId = b7ac32bc-8a2b-4fda-ab00-3d2debfd233f
+@accountFromId = 2a513d78-ea20-4e60-b835-c50ee77fe739
+
+###
+
+GET {{baseUrl}}/conta/csrf-token
+
+###
+
+POST {{baseUrl}}/conta
+Content-Type: application/json
+
+# {
+#   "monthly_income": 6000,
+#   "age": 32,
+#   "full_name": "Maria Catarina",
+#   "phone_number": "85988566233",
+#   "email": "maria.catarina@example.com",
+#   "category": "personal"
+# }
+
+{
+  "age": 42,
+  "fantasy_name": "Tech Info",
+  "phone_number": "85923633313",
+  "corporate_email": "tech.info@example.com",
+  "category": "business",
+  "invoicing": 150000
+}
+
+###
+
+GET {{baseUrl}}/conta/{{accountId}}/saldo
+Content-Type: application/json
+
+###
+
+POST {{baseUrl}}/conta/{{accountId}}/deposito
+Content-Type: application/json
+X-CSRF-Token: MXVK0P3Dh0vK67HFazDDorpTkYE552OCKKhW3zhKMegAR1y1GsSB9eXFaaUux++eaeTxa6D9E0zXSskhxKEiXQ==
+Referer: {{baseUrl}}
+
+{
+  "amount": 3500
+}
+
+###
+
+POST {{baseUrl}}/conta/{{accountId}}/saque
+Content-Type: application/json
+
+{
+  "amount": 1500
+}
+
+###
+
+POST {{baseUrl}}/conta/transferencia
+Content-Type: application/json
+
+{
+  "from_id": "{{accountFromId}}",
+  "to_id": "{{accountToId}}",
+  "amount": 750
+}
+
+###
+
+DELETE {{baseUrl}}/conta/9826fce6-8614-468e-b706-a8962691f69d
+Content-Type: application/json

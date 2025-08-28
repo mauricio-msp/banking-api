@@ -1,0 +1,21 @@
+version: 2
+
+sql:
+  - engine: "postgresql"
+    queries: "./database/queries"
+    schema: "./database/migrations"
+    gen:
+      go:
+        emit_json_tags: true
+        out: "./database"
+        package: "pgstore"
+        sql_package: "pgx/v5"
+        overrides:
+          - db_type: "uuid"
+            go_type: "github.com/google/uuid.UUID"
+          - db_type: "pg_catalog.numeric"
+            go_type: "float64"
+          - db_type: "pg_catalog.numeric(12, 2)"
+            go_type: "float64"
+          - db_type: "pg_catalog.numeric(14, 2)"
+            go_type: "float64"
